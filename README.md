@@ -18,7 +18,7 @@ Copy a whole starter directory into a new project, follow its setup, and run `py
 - [Z3](templates/z3/): proofs about separate mathematical integer models.
 - [Bend](templates/bend/): application, laws, and proofs checked with `--verdict`.
 
-The root check copies each starter to a temporary directory outside this repository and runs it there. Each checker verifies the correct artifact and rejects a semantic mutation while preserving the specification. Missing tools, syntax errors, timeouts, and undecided results are failures, not successful negative controls.
+The root check copies each starter to a temporary directory outside this repository and runs it there. Each checker verifies the correct artifact and rejects semantic mutations while preserving the specification. Every stated law has at least one mutation that makes it false. The root check then weakens selected contracts and confirms that the starter's own checker notices. Missing tools, syntax errors, timeouts, and undecided results are failures, not successful negative controls.
 
 ## Run all checks
 

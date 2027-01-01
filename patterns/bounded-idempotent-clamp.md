@@ -9,7 +9,15 @@ Properties:
 - Values at or below the cap stay unchanged.
 - Values above the cap return the cap.
 
-Negative controls: replace only the implementation with the input value, then with constant zero. The input-value mutation violates the bound. Constant zero satisfies both the bound and idempotence but violates the permitted result for positive values. Preserve the complete specification in both checks.
+Negative controls: change only the implementation and preserve the complete specification. Each property has at least one mutation that makes it false.
+
+| Mutation | Properties it makes false |
+| --- | --- |
+| Return the input value | Bound, cap above |
+| Return constant zero | Preserve within, cap above |
+| Return `min(cap, value + 1)` | Idempotence, preserve within |
+
+Constant zero satisfies both the bound and idempotence but violates the permitted result for positive values.
 
 This is why bound and idempotence alone do not establish correct clamping. Useful permitted outcomes belong in the contract too.
 
