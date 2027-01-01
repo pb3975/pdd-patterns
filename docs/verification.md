@@ -1,6 +1,6 @@
 # Verification receipt
 
-Executed on Linux x86_64 on November 7, 2026. These are bounded evidence claims for the listed artifacts, not a certification of the whole repository.
+Executed on Linux x86_64 on November 7, 2026, and extended on January 1, 2027 as described in [Negative controls for every law](#negative-controls-for-every-law). These are bounded evidence claims for the listed artifacts, not a certification of the whole repository.
 
 ## Exact tools
 
@@ -25,6 +25,22 @@ Result: exit 0. The runner copied every whole starter into a fresh temporary dir
 - Bend's actual `--verdict` command checked both Boolean policy laws. Changing the disabled branch to return `True{}` caused the unchanged law and proof to be rejected. No fallback to the default checker was accepted.
 
 Each starter is runnable without parent-repository files after its documented dependencies are installed. This checks independence of repository location. It does not retest every supported operating system or every future dependency release.
+
+## Negative controls for every law
+
+On January 1, 2027, with the same pinned tools, three contracts were weakened in temporary copies: the Lean and Z3 boundary kept only "permitted amounts are accepted", and the Bend enabled law became trivially true. All three starters still printed `PASS` and exited 0. The original mutations exercised only part of each contract.
+
+The checkers now use these mutations, and each one names the laws that it makes false:
+
+- Lean and Z3 boundary: strict boundary, and overspend by one.
+- Lean and Z3 clamp: return input, constant zero, and add one before capping. Together they cover the bound, idempotence, preservation, and cap laws.
+- Bend: disabled allows, enabled allows everyone, and enabled rejects everyone.
+
+`scripts/verify.py` now also weakens five contracts, one at a time. The correct implementation satisfies each weakened contract, so the check must fail at the named negative control. Result: exit 0 with every starter passing and all five weakened contracts rejected.
+
+The Z3 clamp laws were given names so that each can be checked alone. Z3 found no input where the old and new clamp queries differ, for the correct model and for each mutation.
+
+A Lean mutation counts as rejected when the unchanged proof of a named theorem fails. That shows the proof depends on the implementation. The claim that the mutation makes the theorem false comes from the mutation's design and, for the matching laws, from the Z3 `sat` result.
 
 ## Dogfooding the agent skill
 

@@ -11,7 +11,7 @@ Before coding, write the claim in plain language and in the tool's specification
 
 Implement the behavior and check the proof with the actual pinned tool. Record the command, version, exit status, proved properties, assumptions, and remaining test coverage. A proof about a separate model does not prove an application implementation.
 
-Make a temporary, syntactically valid semantic mutation that violates the claim while keeping the specification and proof unchanged. Confirm that verification rejects it for the expected reason. Restore the implementation and run the checks again. A missing compiler, parser error, timeout, or absent dependency is not a successful negative control.
+Make a temporary, syntactically valid semantic mutation that violates the claim while keeping the specification and proof unchanged. Confirm that verification rejects it for the expected reason. Cover every stated law, and both directions of an "if and only if" claim. A law without a mutation that makes it false can be weakened without any check failing. Restore the implementation and run the checks again. A missing compiler, parser error, timeout, or absent dependency is not a successful negative control.
 
 Keep proofs in CI. For Lean, reject `sorry` or unreviewed extra axioms. For solver models, require a decisive result and fail on `unknown`. For Bend, state whether the default checker or `--verdict` checked the law and disclose the toolchain boundary. Keep empirical tests for behavior outside the proof.
 

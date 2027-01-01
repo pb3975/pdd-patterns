@@ -9,7 +9,7 @@ export BEND_SOURCE=/path/to/bend-ca77ef289bf6e199a0cb95adb9804c0f58d991f0
 python3 check.py
 ```
 
-Copy this whole directory to start a project. Set `BEND_SOURCE` to the pinned source directory. The checker invokes Bun with `--no-env-file --no-config`, checks the two laws using `--verdict`, then changes only the disabled branch to return true. The unchanged law must reject that syntactically valid semantic mutation. No parent-repository files are required.
+Copy this whole directory to start a project. Set `BEND_SOURCE` to the pinned source directory. The checker invokes Bun with `--no-env-file --no-config`, checks the two laws using `--verdict`, then makes three syntactically valid semantic mutations: the disabled branch returns true, the enabled branch returns true, and the enabled branch returns false. The unchanged law for the mutated branch must reject each one. No parent-repository files are required.
 
 `--verdict` rechecks translated terms with Bend's kernel formalized in Lean. Bend's parser, translation into that kernel, compiler backends, and runtime are outside that formalization. The language is young. Treat this as an experimental educational starter and inspect its trust boundary before production use. The default checker is not silently accepted if `--verdict` cannot run.
 
@@ -20,6 +20,7 @@ Requirements: Python 3.11+, Node/npm, curl, tar, sha256sum, and zstd. These comm
 ```sh
 mkdir -p /tmp/pdd-bend-tools
 npm install --prefix /tmp/pdd-bend-tools/bun bun@1.4.2
+node /tmp/pdd-bend-tools/bun/node_modules/bun/install.js
 export PATH=/tmp/pdd-bend-tools/bun/node_modules/.bin:$PATH
 curl -fL https://github.com/leanprover/lean4/releases/download/v4.34.0/lean-4.34.0-linux.tar.zst -o /tmp/pdd-bend-tools/lean.tar.zst
 printf '%s  %s\n' caaa98356098c85dc0fcbbd28e1ec66f39eb6551829972b752ff20e1286b646b /tmp/pdd-bend-tools/lean.tar.zst | sha256sum -c -
@@ -32,4 +33,6 @@ export BEND_SOURCE=/tmp/pdd-bend-tools/bend-ca77ef289bf6e199a0cb95adb9804c0f58d9
 python3 check.py
 ```
 
-Both checks must print `PASS`. A missing kernel or a version mismatch fails the command. This setup was checked on Linux x86_64. Other platforms require the corresponding official Lean and Bun distributions and a new verification run.
+npm 12 blocks package install scripts by default, so the `node` command runs Bun's own install script directly. It is harmless on older npm versions.
+
+All four checks must print `PASS`. A missing kernel or a version mismatch fails the command. This setup was checked on Linux x86_64. Other platforms require the corresponding official Lean and Bun distributions and a new verification run.
